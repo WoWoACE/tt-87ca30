@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7d6a4d">
+<title>時間表</title>
+<style>
+:root { --timeW: 58px; --dayW: 76px;
+  --line15: #e9e4da; --line60: #d8d1c2; --linev: #e9e4da; --linev2: #ddd6c8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft JhengHei", sans-serif; background: #f5f3ef; color: #4a443a; }
+.app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.banner { background: #f2ede4; border-bottom: 1px solid #ddd4c2; color: #7d6a4d; font-size: 12.5px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex: none; }
+.banner button { border: 0; background: #7d6a4d; color: #fff; border-radius: 999px; padding: 4px 12px; font-size: 12px; flex: none; }
+.wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.inner { position: relative; width: calc(var(--timeW) + var(--dayW) * var(--dayN, 14)); height: 100%; display: flex; flex-direction: column; }
+.head-row { flex: none; position: sticky; top: 0; z-index: 5; display: flex; background: #faf9f6; border-bottom: 1px solid var(--linev2); }
+.corner { position: sticky; left: 0; z-index: 6; width: var(--timeW); flex: none; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #9a927f; background: #f0eee9; border-right: 1px solid var(--linev2); }
+.day-head { width: var(--dayW); flex: none; text-align: center; padding: 5px 0 4px; border-right: 1px solid var(--linev); }
+.day-head .wd { display: block; font-size: 13px; color: #9a927f; }
+.day-head .date { display: block; font-size: 13px; font-weight: 600; }
+.day-head.today { background: #e5e9ee; }
+.day-head.today .wd, .day-head.today .date { color: #5c6f8c; }
+.body { flex: 1; display: flex; min-height: 0; }
+.time-col { position: sticky; left: 0; z-index: 4; width: var(--timeW); flex: none; background: #f0eee9; border-right: 1px solid var(--linev2); height: 100%; display: grid; }
+.tcell { display: flex; align-items: center; justify-content: flex-end; padding-right: 5px; font-size: 9px; line-height: 1; color: #b3ada0; white-space: nowrap; overflow: hidden; }
+.tcell.hour { font-weight: 700; color: #5d564a; }
+.days-area { position: relative; width: calc(var(--dayW) * var(--dayN, 14)); flex: none; height: 100%; border-bottom: 1px solid var(--linev2); }
+.day-col { position: absolute; top: 0; bottom: 0; }
+.day-col.today::before { content: ""; position: absolute; inset: 0; background: rgba(110,130,160,0.08); pointer-events: none; }
+.ev { position: absolute; border-radius: 12px; padding: 3px 5px; overflow: hidden; border-left: 3px solid; min-height: 14px; }
+.ev-title { font-size: 10px; font-weight: 600; line-height: 1.25; word-break: break-all; }
+.ev-time { font-size: 9px; opacity: .8; }
+.ev-loc { font-size: 9px; opacity: .6; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="banner" id="demoBanner" style="display:none">
+    <span id="bannerText"></span>
+    <button onclick="document.getElementById('demoBanner').style.display='none'">關閉</button>
+  </div>
+  <div class="wrap" id="wrap"></div>
+</div>
+
+<script type="application/json" id="timetable-data">
+{
+  "_note": "示範假資料（demo）。startDate=開始日；weekly=每星期重複（dow：0=日 … 6=六）；cancelled=某日取消；extra=某日加堂／調堂。收到真課表後會替換成真資料並將 demo 改為 false。",
+  "demo": true,
+  "startDate": "2026-12-17",
+  "daysToShow": 14,
+  "dayStart": "09:00",
+  "dayEnd": "22:00",
+  "slotMinutes": 15,
+  "weekly": [
+    {"dow": 2, "start": "09:30", "end": "11:00", "title": "SOWK1113 社會工作導論", "location": "例：LG04", "cat": "課堂"},
+    {"dow": 2, "start": "13:30", "end": "15:00", "title": "英文精讀", "location": "", "cat": "課堂"},
+    {"dow": 4, "start": "10:00", "end": "11:30", "title": "統計學", "location": "", "cat": "課堂"},
+    {"dow": 4, "start": "18:00", "end": "19:30", "title": "補習（數學 Regular）", "location": "", "cat": "補習"},
+    {"dow": 6, "start": "15:00", "end": "16:30", "title": "補習（英文 Regular）", "location": "", "cat": "補習"},
+    {"dow": 3, "start": "17:30", "end": "18:30", "title": "學會聚會", "location": "", "cat": "其他"},
+    {"dow": 5, "start": "19:00", "end": "20:00", "title": "健身", "location": "", "cat": "其他"}
+  ],
+  "cancelled": [
+    {"date": "2026-12-17", "title": "補習（數學 Regular）"}
+  ],
+  "extra": [
+    {"date": "2026-12-19", "start": "10:00", "end": "11:30", "title": "補習（數學 調堂）", "location": "", "cat": "補習"},
+    {"date": "2026-12-22", "start": "19:00", "end": "21:00", "title": "朋友食飯", "location": "", "cat": "其他"}
+  ]
+}
+</script>
+
+<script>
+'use strict';
+var WD = ['日','一','二','三','四','五','六'];
+
+function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+function toMin(t){ var p = t.split(':'); return Number(p[0]) * 60 + Number(p[1]); }
+function fmtMin(m){ return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60); }
+function parseISO(s){ var p = s.split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+function isoOf(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function addDays(d, n){ var r = new Date(d); r.setDate(r.getDate() + n); return r; }
+function startOfDay(d){ var r = new Date(d); r.setHours(0, 0, 0, 0); return r; }
+
+function getToday(){
+  try {
+    var q = new URLSearchParams(location.search).get('date');
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) {
+      var d = parseISO(q);
+      if (!isNaN(d.getTime())) return d;
+    }
+  } catch (e) {}
+  return startOfDay(new Date());
+}
+
+function computeView(data, today){
+  var start = parseISO(data.startDate);
+  var left = today.getTime() > start.getTime() ? today : start;
+  var dayStart = toMin(data.dayStart || '09:00');
+  var dayEnd = toMin(data.dayEnd || '22:00');
+  var slotMin = data.slotMinutes || 15;
+  var totalSlots = Math.round((dayEnd - dayStart) / slotMin);
+  var columns = [];
+  var i;
+  for (i = 0; i < (data.daysToShow || 14); i++) {
+    var d = addDays(left, i);
+    columns.push({ day: { date: isoOf(d), dateObj: d, dow: d.getDay(), isToday: isoOf(d) === isoOf(today) }, events: [] });
+  }
+  columns.forEach(function(col){
+    var dd = col.day;
+    var evs = [];
+    (data.weekly || []).forEach(function(w){ if (w.dow === dd.dow) evs.push({ title: w.title, location: w.location || '', cat: w.cat || '課堂', start: w.start, end: w.end }); });
+    (data.extra || []).forEach(function(x){ if (x.date === dd.date) evs.push({ title: x.title, location: x.location || '', cat: x.cat || '課堂', start: x.start, end: x.end }); });
+    var cancels = (data.cancelled || []).filter(function(c){ return c.date === dd.date; }).map(function(c){ return c.title; });
+    evs = evs.filter(function(e){ return cancels.indexOf(e.title) === -1; });
+    evs = evs.map(function(e){
+      return { title: e.title, location: e.location, cat: e.cat || '課堂', startMin: Math.max(toMin(e.start), dayStart), endMin: Math.min(toMin(e.end), dayEnd) };
+    }).filter(function(e){ return e.endMin > e.startMin; });
+    evs.sort(function(a, b){ return (a.startMin - b.startMin) || (a.endMin - b.endMin); });
+    var lanes = [];
+    evs.forEach(function(e){
+      var l = 0;
+      while (l < lanes.length && lanes[l] > e.startMin) l++;
+      lanes[l] = e.endMin;
+      e.lane = l;
+    });
+    evs.forEach(function(e){
+      var m = e.lane;
+      evs.forEach(function(o){ if (o !== e && o.startMin < e.endMin && o.endMin > e.startMin && o.lane > m) m = o.lane; });
+      e.maxLane = m;
+    });
+    evs.forEach(function(e){
+      e.top = (e.startMin - dayStart) / slotMin;
+      e.h = (e.endMin - e.startMin) / slotMin;
+      e.leftPct = 100 * e.lane / (e.maxLane + 1);
+      e.wPct = 100 / (e.maxLane + 1);
+    });
+    col.events = evs;
+  });
+  return { columns: columns, totalSlots: totalSlots, dayStart: dayStart, dayEnd: dayEnd, slotMin: slotMin };
+}
+
+var CAT_COLORS = {
+  '課堂': { bg: 'hsl(214,22%,90%)', bd: 'hsl(214,22%,48%)', tx: 'hsl(214,26%,24%)' },
+  '補習': { bg: 'hsl(24,26%,90%)', bd: 'hsl(24,22%,50%)', tx: 'hsl(24,28%,24%)' },
+  '其他': { bg: 'hsl(140,16%,89%)', bd: 'hsl(140,16%,44%)', tx: 'hsl(140,20%,22%)' }
+};
+function colorOf(cat){ return CAT_COLORS[cat] || CAT_COLORS['課堂']; }
+
+function render(){
+  var data;
+  try {
+    data = JSON.parse(document.getElementById('timetable-data').textContent);
+  } catch (e) {
+    data = { demo: false, startDate: isoOf(new Date()), daysToShow: 14, dayStart: '09:00', dayEnd: '22:00', slotMinutes: 15, weekly: [], cancelled: [], extra: [] };
+  }
+  var v = computeView(data, getToday());
+  var dayW = 76;
+  var gridLines = 'repeating-linear-gradient(to bottom,var(--line15) 0,var(--line15) 1px,transparent 1px,transparent calc(100%/' + v.totalSlots + ')),'
+    + 'repeating-linear-gradient(to bottom,var(--line60) 0,var(--line60) 1px,transparent 1px,transparent calc(100%/' + (v.totalSlots / 4) + ')),'
+    + 'repeating-linear-gradient(to right,var(--linev) 0,var(--linev) calc(var(--dayW) - 1px),var(--linev2) calc(var(--dayW) - 1px),var(--linev2) var(--dayW))';
+  var h = '<div class="head-row"><div class="corner">時間</div>';
+  v.columns.forEach(function(c){
+    h += '<div class="day-head' + (c.day.isToday ? ' today' : '') + '"><span class="wd">' + WD[c.day.dow] + '</span><span class="date">' + c.day.dateObj.getDate() + '/' + (c.day.dateObj.getMonth() + 1) + '</span></div>';
+  });
+  h += '</div><div class="body">'
+    + '<div class="time-col" style="grid-template-rows:repeat(' + v.totalSlots + ',minmax(12px,1fr))">';
+  var s;
+  for (s = 0; s < v.totalSlots; s++) {
+    h += '<div class="tcell' + (s % 4 === 0 ? ' hour' : '') + '">' + fmtMin(v.dayStart + s * v.slotMin) + '</div>';
+  }
+  h += '</div><div class="days-area" style="background-image:' + gridLines + '">';
+  v.columns.forEach(function(c, ci){
+    h += '<div class="day-col' + (c.day.isToday ? ' today' : '') + '" style="left:' + (ci * dayW) + 'px;width:' + dayW + 'px">';
+    c.events.forEach(function(e){
+      var col = colorOf(e.cat);
+      var topPct = (e.top / v.totalSlots) * 100;
+      var hPct = (e.h / v.totalSlots) * 100;
+      var t = e.h >= 2 ? '<div class="ev-time">' + fmtMin(e.startMin) + '–' + fmtMin(e.endMin) + '</div>' : '';
+      var loc = e.h >= 3 && e.location ? '<div class="ev-loc">' + e.location + '</div>' : '';
+      h += '<div class="ev" style="top:' + topPct.toFixed(3) + '%;height:' + hPct.toFixed(3) + '%;left:' + e.leftPct + '%;width:' + e.wPct + '%;background:' + col.bg + ';border-left-color:' + col.bd + ';color:' + col.tx + '">'
+        + '<div class="ev-title">' + e.title + '</div>' + t + loc + '</div>';
+    });
+    h += '</div>';
+  });
+  h += '</div></div>';
+  document.getElementById('wrap').innerHTML = '<div class="inner" style="--dayN:' + v.columns.length + '">' + h + '</div>';
+  var bn = document.getElementById('demoBanner');
+  if (bn) {
+    if (data.demo) {
+      document.getElementById('bannerText').textContent = '⚠️ 而家係示範假資料（藍＝課堂、橙＝補習、綠＝其他），你俾真課表後我會替你換。💡 喺 Safari 撳「分享 → 加到主畫面」之後可以當 app 用。';
+      bn.style.display = 'flex';
+    } else {
+      bn.style.display = 'none';
+    }
+  }
+}
+
+function scheduleRefresh(){
+  try { if (new URLSearchParams(location.search).get('date')) return; } catch (e) {}
+  function arm(){
+    var now = new Date();
+    var next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 3, 0);
+    setTimeout(function(){ render(); arm(); }, next.getTime() - now.getTime());
+  }
+  arm();
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
+}
+
+if (typeof document !== 'undefined' && typeof location !== 'undefined') {
+  render();
+  scheduleRefresh();
+}
+</script>
+</body>
+</html>
