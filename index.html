@@ -68,12 +68,19 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
   "cancelled": [
     {"date": "2026-12-17", "title": "Daniel 補習"},
     {"date": "2026-12-24", "title": "Daniel 補習"},
-    {"date": "2026-12-31", "title": "Daniel 補習"}
+    {"date": "2026-12-31", "title": "Daniel 補習"},
+    {"date": "2026-12-23", "title": "Adrian 補習"},
+    {"date": "2026-12-26", "title": "Adrian 補習"},
+    {"date": "2026-12-30", "title": "Adrian 補習"},
+    {"date": "2027-01-02", "title": "Adrian 補習"},
+    {"date": "2027-01-06", "title": "Adrian 補習"}
   ],
   "extra": [
     {"date": "2026-12-20", "start": "15:30", "end": "17:00", "title": "Daniel 補習", "location": "何文田文蘭閣", "cat": "補習"},
     {"date": "2026-12-18", "start": "14:00", "end": "16:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
-    {"date": "2026-12-17", "start": "14:00", "end": "20:00", "title": "晨組出街玩", "location": "", "cat": "其他"}
+    {"date": "2026-12-17", "start": "14:00", "end": "20:00", "title": "晨組出街玩", "location": "", "cat": "其他"},
+    {"date": "2026-12-23", "start": "14:00", "end": "16:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
+    {"date": "2027-01-06", "start": "14:00", "end": "16:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"}
   ]
 }
 </script>
@@ -118,9 +125,11 @@ function computeView(data, today){
     var dd = col.day;
     var evs = [];
     (data.weekly || []).forEach(function(w){ if (w.dow === dd.dow) evs.push({ title: w.title, location: w.location || '', cat: w.cat || '課堂', start: w.start, end: w.end }); });
-    (data.extra || []).forEach(function(x){ if (x.date === dd.date) evs.push({ title: x.title, location: x.location || '', cat: x.cat || '課堂', start: x.start, end: x.end }); });
     var cancels = (data.cancelled || []).filter(function(c){ return c.date === dd.date; }).map(function(c){ return c.title; });
     evs = evs.filter(function(e){ return cancels.indexOf(e.title) === -1; });
+    var extras = [];
+    (data.extra || []).forEach(function(x){ if (x.date === dd.date) extras.push({ title: x.title, location: x.location || '', cat: x.cat || '課堂', start: x.start, end: x.end }); });
+    evs = evs.concat(extras);
     evs = evs.map(function(e){
       return { title: e.title, location: e.location, cat: e.cat || '課堂', startMin: Math.max(toMin(e.start), dayStart), endMin: Math.min(toMin(e.end), dayEnd) };
     }).filter(function(e){ return e.endMin > e.startMin; });
