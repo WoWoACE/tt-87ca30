@@ -208,7 +208,7 @@ function render(){
       var col = colorOf(e.cat);
       var topPct = (e.top / v.totalSlots) * 100;
       var hPct = (e.h / v.totalSlots) * 100;
-      var t = e.overnight ? '<div class="ev-time">' + e.rawStart + '–' + e.rawEnd + '（跨夜）</div>' : (e.h >= 2 ? '<div class="ev-time">' + fmtMin(e.startMin) + '–' + fmtMin(e.endMin) + '</div>' : '');
+      var t = e.overnight ? '<div class="ev-time">' + e.rawStart + '–' + e.rawEnd + '</div>' : (e.h >= 2 ? '<div class="ev-time">' + fmtMin(e.startMin) + '–' + fmtMin(e.endMin) + '</div>' : '');
       var loc = e.h >= 3 && e.location ? '<div class="ev-loc">' + e.location + '</div>' : '';
       h += '<div class="ev" style="top:' + topPct.toFixed(3) + '%;height:' + hPct.toFixed(3) + '%;left:' + e.leftPct + '%;width:' + e.wPct + '%;background:' + col.bg + ';border-left-color:' + col.bd + ';color:' + col.tx + '">'
         + '<div class="ev-title">' + e.title + '</div>' + t + loc + '</div>';
