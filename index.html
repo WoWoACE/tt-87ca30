@@ -83,7 +83,10 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
     {"date": "2026-12-23", "start": "14:00", "end": "16:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
     {"date": "2027-01-06", "start": "14:00", "end": "16:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
     {"date": "2026-12-20", "start": "18:00", "end": "21:00", "title": "Yara 補習", "location": "西營盤雍慧閣", "cat": "補習"},
-    {"date": "2026-12-22", "start": "16:30", "end": "18:00", "title": "Griffin 補習", "location": "屯門恆福花園", "cat": "補習"}
+    {"date": "2026-12-22", "start": "16:30", "end": "18:00", "title": "Griffin 補習", "location": "屯門恆福花園", "cat": "補習"},
+    {"date": "2026-12-20", "start": "22:00", "end": "02:00", "title": "復仇者聯盟5", "location": "旺角朗豪坊", "cat": "其他"},
+    {"date": "2026-12-24", "start": "19:00", "end": "06:00", "title": "完sem飯加party Room", "location": "荃灣", "cat": "其他"},
+    {"date": "2026-12-21", "start": "18:30", "end": "22:00", "title": "Yara 補習", "location": "海怡半島", "cat": "補習"}
   ]
 }
 </script>
@@ -134,7 +137,17 @@ function computeView(data, today){
     (data.extra || []).forEach(function(x){ if (x.date === dd.date) extras.push({ title: x.title, location: x.location || '', cat: x.cat || '課堂', start: x.start, end: x.end }); });
     evs = evs.concat(extras);
     evs = evs.map(function(e){
-      return { title: e.title, location: e.location, cat: e.cat || '課堂', startMin: Math.max(toMin(e.start), dayStart), endMin: Math.min(toMin(e.end), dayEnd) };
+      var rawS = toMin(e.start), rawE = toMin(e.end);
+      var overnight = rawE <= rawS;
+      var out = { title: e.title, location: e.location, cat: e.cat || '課堂', rawStart: e.start, rawEnd: e.end, overnight: overnight };
+      if (overnight) {
+        out.startMin = rawS >= dayEnd ? dayEnd - 60 : Math.max(rawS, dayStart);
+        out.endMin = dayEnd;
+      } else {
+        out.startMin = Math.max(rawS, dayStart);
+        out.endMin = Math.min(rawE, dayEnd);
+      }
+      return out;
     }).filter(function(e){ return e.endMin > e.startMin; });
     evs.sort(function(a, b){ return (a.startMin - b.startMin) || (a.endMin - b.endMin); });
     var lanes = [];
@@ -196,7 +209,7 @@ function render(){
       var col = colorOf(e.cat);
       var topPct = (e.top / v.totalSlots) * 100;
       var hPct = (e.h / v.totalSlots) * 100;
-      var t = e.h >= 2 ? '<div class="ev-time">' + fmtMin(e.startMin) + '–' + fmtMin(e.endMin) + '</div>' : '';
+      var t = e.overnight ? '<div class="ev-time">' + e.rawStart + '–' + e.rawEnd + '（跨夜）</div>' : (e.h >= 2 ? '<div class="ev-time">' + fmtMin(e.startMin) + '–' + fmtMin(e.endMin) + '</div>' : '');
       var loc = e.h >= 3 && e.location ? '<div class="ev-loc">' + e.location + '</div>' : '';
       h += '<div class="ev" style="top:' + topPct.toFixed(3) + '%;height:' + hPct.toFixed(3) + '%;left:' + e.leftPct + '%;width:' + e.wPct + '%;background:' + col.bg + ';border-left-color:' + col.bd + ';color:' + col.tx + '">'
         + '<div class="ev-title">' + e.title + '</div>' + t + loc + '</div>';
