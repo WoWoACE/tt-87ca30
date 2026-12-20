@@ -34,7 +34,7 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
 .day-col { position: absolute; top: 0; bottom: 0; }
 .day-col.today::before { content: ""; position: absolute; inset: 0; background: rgba(110,130,160,0.08); pointer-events: none; }
 .ev { position: absolute; border-radius: 12px; padding: 3px 5px; overflow: hidden; border-left: 3px solid; min-height: 14px; }
-.ev-title { font-size: 10px; font-weight: 600; line-height: 1.25; word-break: break-all; }
+.ev-title { font-size: 10px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 .ev-time { font-size: 9px; opacity: .8; }
 .ev-loc { font-size: 9px; opacity: .6; }
 </style>
@@ -67,11 +67,9 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
     {"dow": 1, "from": "2027-01-11", "start": "12:30", "end": "14:15", "title": "GRMD 1402", "location": "Yasumoto Int'l Acad Park 201", "cat": "課堂"},
     {"dow": 1, "from": "2027-01-11", "start": "14:30", "end": "17:15", "title": "CHLT 1001", "location": "Li Dak Sum Bldg 218", "cat": "課堂"},
     {"dow": 2, "from": "2027-01-11", "start": "11:30", "end": "13:15", "title": "PHED 1043", "location": "Multi-purpose Sports Hall, SC", "cat": "課堂"},
-    {"dow": 2, "from": "2027-01-11", "start": "14:30", "end": "16:15", "title": "ENGG 1003", "location": "Lady Shaw Bldg C2", "cat": "課堂"},
-    {"dow": 2, "from": "2027-01-11", "start": "16:30", "end": "17:15", "title": "ENGG 1003 Lab", "location": "Lady Shaw Bldg C2", "cat": "課堂"},
+    {"dow": 2, "from": "2027-01-11", "start": "14:30", "end": "17:15", "title": "ENGG 1003", "location": "Lady Shaw Bldg C2", "cat": "課堂"},
     {"dow": 3, "from": "2027-01-11", "start": "14:30", "end": "17:15", "title": "URSP 1003", "location": "Wu Ho Man Yuen Bldg 303", "cat": "課堂"},
     {"dow": 4, "from": "2027-01-11", "start": "12:30", "end": "14:15", "title": "UGFN 1000 Tutorial", "location": "Sino Bldg 239", "cat": "課堂"},
-    {"dow": 5, "from": "2027-01-11", "start": "11:30", "end": "13:15", "title": "GESC 1000", "location": "TBA", "cat": "課堂"},
     {"dow": 5, "from": "2027-01-11", "start": "13:30", "end": "14:15", "title": "UGFN 1000", "location": "Esther Lee Bldg LT1", "cat": "課堂"}
   ],
   "cancelled": [
