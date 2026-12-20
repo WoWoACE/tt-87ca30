@@ -59,11 +59,20 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
   "slotMinutes": 15,
   "weekly": [
     {"dow": 1, "start": "17:00", "end": "18:30", "title": "Griffin 補習", "location": "屯門恆福花園", "cat": "補習"},
-    {"dow": 1, "start": "19:00", "end": "20:30", "title": "Jack 補習", "location": "屯門市廣場 Starbucks", "cat": "補習"},
+    {"dow": 1, "start": "18:30", "end": "20:00", "title": "Jack 補習", "location": "屯門市廣場 Starbucks", "cat": "補習"},
     {"dow": 2, "start": "19:00", "end": "20:30", "title": "Tao 補習", "location": "兆康 Novoland", "cat": "補習"},
     {"dow": 3, "start": "18:00", "end": "20:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
     {"dow": 4, "start": "19:30", "end": "21:00", "title": "Daniel 補習", "location": "何文田文蘭閣", "cat": "補習"},
-    {"dow": 6, "start": "14:00", "end": "17:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"}
+    {"dow": 6, "start": "14:00", "end": "17:00", "title": "Adrian 補習", "location": "九龍塘碧麗閣", "cat": "補習"},
+    {"dow": 1, "from": "2027-01-11", "start": "12:30", "end": "14:15", "title": "GRMD 1402", "location": "Yasumoto Int'l Acad Park 201", "cat": "課堂"},
+    {"dow": 1, "from": "2027-01-11", "start": "14:30", "end": "17:15", "title": "CHLT 1001", "location": "Li Dak Sum Bldg 218", "cat": "課堂"},
+    {"dow": 2, "from": "2027-01-11", "start": "11:30", "end": "13:15", "title": "PHED 1043", "location": "Multi-purpose Sports Hall, SC", "cat": "課堂"},
+    {"dow": 2, "from": "2027-01-11", "start": "14:30", "end": "16:15", "title": "ENGG 1003", "location": "Lady Shaw Bldg C2", "cat": "課堂"},
+    {"dow": 2, "from": "2027-01-11", "start": "16:30", "end": "17:15", "title": "ENGG 1003 Lab", "location": "Lady Shaw Bldg C2", "cat": "課堂"},
+    {"dow": 3, "from": "2027-01-11", "start": "14:30", "end": "17:15", "title": "URSP 1003", "location": "Wu Ho Man Yuen Bldg 303", "cat": "課堂"},
+    {"dow": 4, "from": "2027-01-11", "start": "12:30", "end": "14:15", "title": "UGFN 1000 Tutorial", "location": "Sino Bldg 239", "cat": "課堂"},
+    {"dow": 5, "from": "2027-01-11", "start": "11:30", "end": "13:15", "title": "GESC 1000", "location": "TBA", "cat": "課堂"},
+    {"dow": 5, "from": "2027-01-11", "start": "13:30", "end": "14:15", "title": "UGFN 1000", "location": "Esther Lee Bldg LT1", "cat": "課堂"}
   ],
   "cancelled": [
     {"date": "2026-12-17", "title": "Daniel 補習"},
@@ -74,7 +83,10 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
     {"date": "2026-12-30", "title": "Adrian 補習"},
     {"date": "2027-01-02", "title": "Adrian 補習"},
     {"date": "2027-01-06", "title": "Adrian 補習"},
-    {"date": "2026-12-21", "title": "Griffin 補習"}
+    {"date": "2026-12-21", "title": "Griffin 補習"},
+    {"date": "2026-12-21", "title": "Jack 補習"},
+    {"date": "2026-12-28", "title": "Jack 補習"},
+    {"date": "2027-01-04", "title": "Jack 補習"}
   ],
   "extra": [
     {"date": "2026-12-20", "start": "15:30", "end": "17:00", "title": "Daniel 補習", "location": "何文田文蘭閣", "cat": "補習"},
@@ -85,7 +97,10 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
     {"date": "2026-12-20", "start": "18:00", "end": "21:00", "title": "Yara 補習", "location": "西營盤雍慧閣", "cat": "補習"},
     {"date": "2026-12-22", "start": "16:30", "end": "18:00", "title": "Griffin 補習", "location": "屯門恆福花園", "cat": "補習"},
     {"date": "2026-12-20", "start": "22:00", "end": "02:00", "title": "復仇者聯盟5", "location": "旺角朗豪坊", "cat": "其他"},
-    {"date": "2026-12-24", "start": "19:00", "end": "06:00", "title": "完sem飯加party Room", "location": "荃灣", "cat": "其他"}
+    {"date": "2026-12-24", "start": "19:00", "end": "06:00", "title": "完sem飯加party Room", "location": "荃灣", "cat": "其他"},
+    {"date": "2026-12-21", "start": "18:00", "end": "19:30", "title": "Jack 補習", "location": "屯門市廣場 Starbucks", "cat": "補習"},
+    {"date": "2026-12-28", "start": "18:00", "end": "19:30", "title": "Jack 補習", "location": "屯門市廣場 Starbucks", "cat": "補習"},
+    {"date": "2027-01-04", "start": "18:00", "end": "19:30", "title": "Jack 補習", "location": "屯門市廣場 Starbucks", "cat": "補習"}
   ]
 }
 </script>
@@ -129,7 +144,7 @@ function computeView(data, today){
   columns.forEach(function(col){
     var dd = col.day;
     var evs = [];
-    (data.weekly || []).forEach(function(w){ if (w.dow === dd.dow) evs.push({ title: w.title, location: w.location || '', cat: w.cat || '課堂', start: w.start, end: w.end }); });
+    (data.weekly || []).forEach(function(w){ if (w.dow === dd.dow && !(w.from && dd.date < w.from)) evs.push({ title: w.title, location: w.location || '', cat: w.cat || '課堂', start: w.start, end: w.end }); });
     var cancels = (data.cancelled || []).filter(function(c){ return c.date === dd.date; }).map(function(c){ return c.title; });
     evs = evs.filter(function(e){ return cancels.indexOf(e.title) === -1; });
     var extras = [];
