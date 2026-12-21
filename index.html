@@ -37,6 +37,7 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
 .ev-title { font-size: 10px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 .ev-time { font-size: 9px; opacity: .8; }
 .ev-loc { font-size: 9px; opacity: .6; }
+#todayBtn { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; background: #7d6a4d; color: #fff; border: 0; border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -46,6 +47,7 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
     <button onclick="document.getElementById('demoBanner').style.display='none'">關閉</button>
   </div>
   <div class="wrap" id="wrap"></div>
+  <button id="todayBtn" onclick="scrollToToday(true)">今日</button>
 </div>
 
 <script type="application/json" id="timetable-data">
@@ -53,7 +55,7 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
   "_note": "真課表（第一階段：補習）。startDate=開始日；weekly=每星期重複（dow：0=日 … 6=六）；cancelled=某日取消；extra=某日加堂／調堂。返學同其他活動放假後再加。Yara（西營盤雍慧閣）無固定補習時間，用戶報堂時加 extra。",
   "demo": false,
   "startDate": "2026-12-17",
-  "daysToShow": 14,
+  "daysToShow": 28,
   "dayStart": "09:00",
   "dayEnd": "22:00",
   "slotMinutes": 15,
@@ -262,9 +264,22 @@ function scheduleRefresh(){
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) render(); });
 }
 
+function scrollToToday(smooth){
+  var wrap = document.getElementById('wrap');
+  if (!wrap) return;
+  var data;
+  try { data = JSON.parse(document.getElementById('timetable-data').textContent); } catch (e) { return; }
+  var v = computeView(data, getToday());
+  var idx = -1;
+  v.columns.forEach(function(c, i){ if (c.day.isToday) idx = i; });
+  if (idx < 0) return;
+  wrap.scrollTo({ left: idx * 76, behavior: smooth ? 'smooth' : 'auto' });
+}
+
 if (typeof document !== 'undefined' && typeof location !== 'undefined') {
   render();
   scheduleRefresh();
+  scrollToToday(false);
 }
 </script>
 </body>
