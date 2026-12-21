@@ -37,7 +37,7 @@ body { font-family: -apple-system, "PingFang HK", "PingFang TC", "Microsoft Jhen
 .ev-title { font-size: 10px; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
 .ev-time { font-size: 9px; opacity: .8; }
 .ev-loc { font-size: 9px; opacity: .6; }
-#todayBtn { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; background: #7d6a4d; color: #fff; border: 0; border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 600; }
+#todayBtn { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; background: #7d6a4d; color: #fff; border: 0; border-radius: 999px; padding: 10px 15px; font-size: 13px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -276,18 +276,10 @@ function scrollToToday(smooth){
   wrap.scrollTo({ left: idx * 76, behavior: smooth ? 'smooth' : 'auto' });
 }
 
-function placeTodayBtn(){
-  var b = document.getElementById('todayBtn');
-  if (!b) return;
-  b.style.left = Math.max(0, window.innerWidth - 70) + 'px';
-}
-
 if (typeof document !== 'undefined' && typeof location !== 'undefined') {
   render();
   scheduleRefresh();
   scrollToToday(false);
-  placeTodayBtn();
-  window.addEventListener('resize', placeTodayBtn);
 }
 </script>
 </body>
